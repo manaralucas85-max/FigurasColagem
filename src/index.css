@@ -1,0 +1,81 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #eef1f6;
+  --grid: #dbe2ee;
+  --panel: #ffffff;
+  --soft: #f3f5fa;
+  --ink: #1b2236;
+  --muted: #55627e;
+  --edge: #2b2a3a;
+  --shadow: #2b2a3a;
+  --accent: #e5483a;
+  --accent-ink: #ffffff;
+  --ok: #1f8f55;
+  --display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Nunito Sans", system-ui, sans-serif;
+}
+
+.dark {
+  --bg: #10151f;
+  --grid: #19202e;
+  --panel: #1a2130;
+  --soft: #232c3f;
+  --ink: #eef1f8;
+  --muted: #9aa7c2;
+  --edge: #4a5778;
+  --shadow: #05070c;
+  --ok: #4fd18b;
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  font-family: var(--body);
+  margin: 0;
+}
+
+.font-display {
+  font-family: var(--display);
+}
+
+.craft-card {
+  background: var(--panel);
+  border: 3px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: 5px 5px 0 var(--shadow);
+}
+
+.craft-btn {
+  border: 3px solid var(--edge);
+  box-shadow: 3px 3px 0 var(--shadow);
+  transition: transform 0.1s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.craft-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--shadow);
+}
+
+.craft-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--shadow);
+}
+
+.craft-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

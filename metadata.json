@@ -1,0 +1,6 @@
+{
+  "name": "Recorte e Monte",
+  "description": "Estúdio de animação vertical 9:16 para recortar peças, montar personagens e objetos temáticos e exportar vídeos MP4 para Shorts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
